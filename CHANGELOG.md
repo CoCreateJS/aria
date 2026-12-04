@@ -1,3 +1,13 @@
+# [3.0.0](https://github.com/CoCreateJS/aria/compare/v2.0.2...v3.0.0) (2026-12-04)
+
+
+* feat!: use camelCase identity fields ([ad264e5](https://github.com/CoCreateJS/aria/commit/ad264e51ce5fff4401f1a18d7259410cecb43417))
+
+
+### BREAKING CHANGES
+
+* Replace organization_id and user_id contracts with organizationId and userId.
+
 ## [2.0.2](https://github.com/CoCreateJS/aria/compare/v2.0.1...v2.0.2) (2026-11-07)
 
 
