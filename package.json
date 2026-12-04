@@ -39,11 +39,11 @@
   },
   "main": "./src/index.js",
   "dependencies": {
-    "@cocreate/observer": "^2.0.1",
-    "@cocreate/state": "^2.0.1"
+    "@cocreate/observer": "^2.0.2",
+    "@cocreate/state": "^2.0.2"
   },
   "devDependencies": {
-    "@cocreate/webpack": "^2.0.1"
+    "@cocreate/webpack": "^2.0.2"
   },
   "allowScripts": {
     "@cocreate/observer@1.19.0": true,
