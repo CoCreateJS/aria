@@ -13,7 +13,8 @@
     "dom",
     "low-code",
     "html5",
-    "javascript"
+    "javascript",
+    "cocreatejs"
   ],
   "publishConfig": {
     "access": "public"
