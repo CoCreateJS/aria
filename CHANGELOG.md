@@ -1,3 +1,10 @@
+## [3.0.1](https://github.com/CoCreateJS/aria/compare/v3.0.0...v3.0.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* update dependencies and release automation ([b89ae5b](https://github.com/CoCreateJS/aria/commit/b89ae5b67b6f5887bae0ad7f12cb13a20dcb52d4))
+
 # [3.0.0](https://github.com/CoCreateJS/aria/compare/v2.0.2...v3.0.0) (2026-12-04)
 
 
