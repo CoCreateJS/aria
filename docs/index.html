@@ -30,15 +30,17 @@
 			type="text/css"
 			save="true" />
 		<link rel="manifest" href="/manifest.webmanifest" />
-	</head>
+	<style>
+[intersection-is-visible="true"] { color: dodgerblue; }
+</style>
+</head>
 
 	<body>
 		<!-- Navbar -->
 		<nav
 			content_id="content"
-			scroll="sticky-nav, hide"
-			scroll-up="5"
-			scroll-down="5"
+			scroll-up-target="$document" scroll-up.data-scroll-direction="up"
+			scroll-down-target="$document" scroll-down.data-scroll-direction="down"
 			path="../../"
 			src="../../components/navbar.html"></nav>
 		<sidenav
@@ -128,9 +130,7 @@
 					<div
 						id="aria-install"
 						class="border-bottom:1px_solid_lightgrey"
-						scroll
-						scroll-intersect="color:dodgerblue"
-						scroll-query="#aria-install-section">
+						intersection intersection-trigger="both">
 						<span
 							class="display:flex align-items:center width:fit-content"
 							hover="display:block!important"
@@ -153,9 +153,7 @@
 					<div
 						id="aria-usage"
 						class="margin-top:80px border-bottom:1px_solid_lightgrey"
-						scroll
-						scroll-intersect="color:dodgerblue"
-						scroll-query="#aria-usage-section">
+						intersection intersection-trigger="both">
 						<span
 							class="display:flex align-items:center width:fit-content"
 							hover="display:block!important"
@@ -187,9 +185,7 @@
 					<div
 						id="aria-attributes"
 						class="margin-top:80px border-bottom:1px_solid_lightgrey"
-						scroll
-						scroll-intersect="color:dodgerblue"
-						scroll-query="#aria-attributes-section">
+						intersection intersection-trigger="both">
 						<span
 							class="display:flex align-items:center width:fit-content"
 							hover="display:block!important"
@@ -239,9 +235,7 @@
 					<div
 						id="aria-demo"
 						class="border-bottom:1px_solid_lightgrey"
-						scroll
-						scroll-intersect="color:dodgerblue"
-						scroll-query="#aria-demo-section">
+						intersection intersection-trigger="both">
 						<span
 							class="display:flex align-items:center width:fit-content"
 							hover="display:block!important"
