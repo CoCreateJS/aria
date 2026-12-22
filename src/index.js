@@ -1,5 +1,5 @@
 import Observer from '@cocreate/observer';
-import State from '@cocreate/state';
+import { setState } from '@cocreate/state';
 
 /**
  * Main initialization entry point for ARIA attributes.
@@ -626,7 +626,7 @@ function syncAddedController(control) {
 
 /**
  * Persists a controlled element's ARIA state when it explicitly opts into
- * state persistence with state-id and state.aria-hidden.
+ * state persistence with a native id and state.aria-hidden.
  */
 const pendingStateElements = new Set();
 let stateTimer;
@@ -637,7 +637,7 @@ let stateTimer;
  */
 function syncControlledElementState(controlledElement) {
     if (!controlledElement?.hasAttribute?.("state.aria-hidden") ||
-        !controlledElement.hasAttribute("state-id")) return;
+        !controlledElement.id) return;
     pendingStateElements.add(controlledElement);
     clearTimeout(stateTimer);
     // Let all panel/controller mutations settle before recording a tab switch.
@@ -659,9 +659,7 @@ function syncControlledElementState(controlledElement) {
             if (value === null) continue;
             const group = element.hasAttribute("state-localstorage") ||
                 element.hasAttribute("state-onstoragechange") ? groups.local : groups.session;
-            for (const id of element.getAttribute("state-id").split(',').map(id => id.trim()).filter(Boolean)) {
-                group[id] = { "aria-hidden": value };
-            }
+            group[element.id] = { "aria-hidden": value };
         }
         pendingStateElements.clear();
         for (const [storage, state] of Object.entries(groups)) {
@@ -671,7 +669,7 @@ function syncControlledElementState(controlledElement) {
             // State restoration already owns this history entry. Do not push
             // it again when ARIA observes the restored attributes.
             if (Object.entries(state).every(([id, value]) => snapshot?.[id]?.["aria-hidden"] === value["aria-hidden"])) continue;
-            State.setState(state, { localStorage: storage === "local" });
+            void setState(state, { localStorage: storage === "local" }).catch(console.error);
         }
     }, 0);
 }
@@ -1163,7 +1161,7 @@ export {
 
 /**
  *
- * @name state-id
+ * @name id
  * @kind attribute
  * @environment client
  */
